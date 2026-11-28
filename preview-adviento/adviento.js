@@ -124,7 +124,7 @@ function overlay(){const inf=info(now()),o=$('advOv'),xm=inf.mode==='xmas',l=L()
  let head,body;
  if(xm){const nd=now(),m=nd.getMonth(),d=nd.getDate(),kk=(m===11&&d===24)?0:(m===11&&d===25)?1:2,X=XM[st.lang];
   head=`<p class="advKick">${l.xKick[kk]}</p><h2 class="advFeliz" id="advT">${X.name}</h2>`;
-  body=`${wreathSVG(inf,newN)}<span class="advFr"><img src="../santoral/img/12-25.webp" alt="${st.lang==='en'?'Nativity':'Natividad'}" width="400" height="500"></span><a class="advCred" href="${FR_URL}" target="_blank" rel="noopener">${l.credFr}</a>
+  body=`${wreathSVG(inf,newN)}<span class="advFr"><img src="santoral/img/12-25.webp" alt="${st.lang==='en'?'Nativity':'Natividad'}" width="400" height="500"></span><a class="advCred" href="${FR_URL}" target="_blank" rel="noopener">${l.credFr}</a>
   <div class="advCard"><h3>${l.read}</h3><p class="advRead">${X.read}</p><span class="advRef">${X.ref}</span><h3>${l.pray}</h3><p class="advPr">${X.pr}</p><p class="advAnte">${X.ante}</p><span class="advRef" style="margin:0">${X.anteRef}</span><p class="advPr" style="margin-top:10px">${AMEN[i]}</p></div>`}
  else{const w=W[inf.n-1][st.lang];
   head=`<p class="advKick">${l.kick}</p><h2 class="advH" id="advT">${w.name}</h2><p class="advSub">${w.theme}</p>`;
