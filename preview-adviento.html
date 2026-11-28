@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" class="libro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f8f5ed">
+<title>Mis oraciones · prueba de la corona de Adviento</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="features.css">
+<link rel="stylesheet" href="v3.css">
+<link rel="stylesheet" href="pwa.css">
+<link rel="stylesheet" href="v31b.css">
+<link rel="stylesheet" href="i18n.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="logo.css">
+<link rel="stylesheet" href="preview-adviento/adviento.css">
+</head>
+<body>
+<aside class="pvBanner">
+  <p><strong id="pvTitle">Prueba · Corona de Adviento</strong> <span id="pvSub"></span></p>
+  <p id="pvHow"></p>
+  <div class="pvSim" id="pvSim" role="group" aria-label="Fecha simulada"></div>
+  <div class="pvSimRow"><label><span id="pvDtL">Otra fecha y hora</span> <input type="datetime-local" id="pvDt"></label></div>
+  <p class="pvInfo" id="pvInfo"></p>
+</aside>
+
+<p class="ctxNote" id="ctxNote"></p>
+
+<main id="home">
+  <header>
+    <button class="icon menuButton" aria-label="Menú" tabindex="-1"><span></span><span></span><span></span></button>
+    <span class="brand centerBrand"><img class="brandIcon" src="icons/brand-96.png" alt="" width="32" height="32"><span class="brandName">Mis Oraciones</span>
+      <!-- NUEVO: icono de la corona. Va dentro de la fila del título (position:absolute), así que no suma altura -->
+      <button type="button" class="advBtn" id="advBtn" hidden><span class="advIc" aria-hidden="true"></span><span class="advDot" hidden></span></button>
+    </span>
+    <div class="topIcons">
+      <button class="icon" aria-label="Buscar" tabindex="-1">⌕</button>
+      <button class="icon" id="themeToggle" aria-label="Tema">☾</button>
+      <div class="langToggle" role="group" aria-label="Idioma" data-noi18n="1"><button type="button" lang="es" aria-pressed="true" title="Español">ES</button><button type="button" lang="en" aria-pressed="false" title="English">EN</button></div>
+      <button class="icon" aria-label="Ajustes" tabindex="-1">⚙</button>
+    </div>
+  </header>
+  <section class="intro"><div class="wlogo wEs"><picture><source type="image/webp" srcset="logo/logo-completo-560.webp 560w,logo/logo-completo.webp 921w" sizes="(min-width:1024px) 240px,min(78vw,300px)"><img src="logo/logo-completo.png" width="921" height="990" decoding="async" alt="Mis Oraciones. Ora, lee, escucha, vive."></picture></div><div class="wlogo wEn" lang="en" data-noi18n="1"><img src="logo/emblema-256.webp" width="256" height="256" decoding="async" alt=""><b>My Prayers</b><span>PRAY · READ · LISTEN · LIVE</span><em>A place to meet God, every day</em></div></section>
+</main>
+
+<div class="advOv" id="advOv" role="dialog" aria-modal="true" hidden><div class="advIn" id="advIn"></div></div>
+<svg id="advDefs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<script src="preview-adviento/adviento.js"></script>
+</body>
+</html>
