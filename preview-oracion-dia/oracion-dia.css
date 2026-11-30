@@ -1,0 +1,105 @@
+/* Prueba · Oración para empezar el día (página sin enlazar) */
+:root{--sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+body{padding-bottom:40px}
+.pvBanner{max-width:660px;margin:0 auto;padding:8px 24px 0;font:12.5px/1.4 var(--sans);color:var(--muted)}
+.pvBanner p{margin:0 0 4px}.pvBanner strong{color:var(--green)}
+html[data-theme=dark] .pvBanner strong{color:var(--gold-l,#d8ae68)}
+.pvRec{margin:8px 0 6px;padding:10px 12px;border:1px solid var(--gold-s,#d9c08a);border-radius:14px;background:color-mix(in srgb,var(--gold) 8%,transparent);font:13px/1.45 var(--sans);color:var(--ink)}
+.pvRec b{color:var(--green)}html[data-theme=dark] .pvRec b{color:var(--gold-l,#d8ae68)}
+.pvSim{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.pvSim button{font:600 12px var(--sans);padding:6px 10px;border:1px solid var(--gold-s,#d9c08a);border-radius:999px;background:var(--paper,#fffcf4);color:var(--ink);cursor:pointer;min-height:32px;box-shadow:none}
+.pvSim button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+html[data-theme=dark] .pvSim button[aria-pressed=true]{background:var(--gold,#c9a24e);color:#1b1713;border-color:var(--gold,#c9a24e)}
+.ctxNote{font:italic 15px/1.4 var(--serif);color:var(--muted);text-align:center;margin:14px 0 8px}
+.pvNotes{margin:22px 0 0;font:14px/1.55 var(--sans);color:var(--ink);border-top:1px solid var(--line);padding-top:12px}
+.pvNotes summary{cursor:pointer;font-weight:600;color:var(--green)}
+html[data-theme=dark] .pvNotes summary{color:var(--gold-l,#d8ae68)}
+.pvNotes p,.pvNotes li{margin:6px 0}
+.pvNotes a{color:var(--green);word-break:break-word}
+html[data-theme=dark] .pvNotes a{color:var(--gold-l,#d8ae68)}
+.trNote{font:italic 12.5px/1.4 var(--sans);color:var(--muted);margin:0 0 8px}
+
+/* chip in the header: no extra height (absolute, like the Advent wreath) */
+.centerBrand{position:relative}
+.odChip{all:unset;box-sizing:border-box;position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:50%;color:var(--green);-webkit-tap-highlight-color:transparent}
+.odChip[hidden]{display:none!important}
+.odChip:focus-visible{outline:2px solid var(--gold)}
+html .odChip,html.libro .odChip{box-shadow:none!important;background:transparent!important;border:0!important;padding:0!important;min-height:0!important}
+.odChip svg{width:28px;height:28px;display:block}
+html[data-theme=dark] .odChip{color:var(--gold-l,#d8ae68)}
+/* during Advent the wreath already uses the right side: the chip sits just to its left */
+.odChip.withWreath{right:46px}
+
+/* mock list row highlight */
+.prayerRow.odRow{border:1px solid var(--gold-s,#d9c08a);border-radius:16px;padding:14px 12px;margin:8px 0;background:color-mix(in srgb,var(--gold) 7%,transparent)}
+.prayerRow.odRow .mark{background:var(--green);color:#fff}
+html[data-theme=dark] .prayerRow.odRow .mark{background:var(--gold,#c9a24e);color:#1b1713}
+
+/* drawer highlight for the new item */
+#drawer li button.odMenu{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+#drawer .drawerHead{background:#e9eddf}
+html[data-theme=dark] #drawer .drawerHead{background:#2b231a}
+
+/* ---------- reader ---------- */
+#odView{position:fixed;inset:0;z-index:80;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg,#f8f5ed);color:var(--ink);padding:max(8px,env(safe-area-inset-top)) 0 120px}
+#odView[hidden]{display:none!important}
+.odIn{max-width:660px;margin:0 auto;padding:8px 24px 24px}
+.odTop{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px}
+.odBack{all:unset;box-sizing:border-box;cursor:pointer;color:var(--green);font:600 15.5px var(--sans);padding:8px 2px;-webkit-tap-highlight-color:transparent}
+html[data-theme=dark] .odBack{color:var(--gold-l,#d8ae68)}
+.odFav{all:unset;cursor:pointer;font-size:22px;color:var(--green);padding:6px;min-width:40px;text-align:right}
+.odKick{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:8px 0 0}
+.odH{font:500 30px/1.15 var(--serif);margin:4px 0 10px;color:var(--ink)}
+.odFr{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;width:100%;margin:4px 0 8px;
+  border-radius:18px;background:#2b241a;
+  box-shadow:0 0 0 2px var(--gold,#b08a2d),0 0 0 5px var(--paper,#fffcf4),0 0 0 6.5px var(--gold-s,#d9c08a),0 8px 22px rgba(40,28,10,.18)}
+html[data-theme=dark] .odFr{box-shadow:0 0 0 2px var(--gold,#c9a24e),0 0 0 5px #17130e,0 0 0 6.5px rgba(212,175,90,.45),0 8px 22px rgba(0,0,0,.5)}
+.odFr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:saturate(.95) sepia(.06);display:block}
+.odFr::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,240,200,.35),inset 0 0 28px rgba(30,20,5,.25);pointer-events:none}
+.odCred{display:block;font:11px/1.35 var(--sans);color:var(--muted);text-decoration:none;margin:0 0 14px;text-align:center}
+a.odCred:hover{text-decoration:underline}
+#odPassages{font-family:var(--serif);font-size:20px;line-height:1.7}
+#odPassages p{padding:10px 12px;margin:8px -12px;border-radius:12px;white-space:pre-line}
+#odPassages p.active{background:#e5ebdc;box-shadow:inset 3px 0 var(--gold)}
+html[data-theme=dark] #odPassages p.active{background:#3a3328;box-shadow:inset 3px 0 var(--gold)}
+#odPassages p .odLab{display:block;font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+#odPassages p.odAmen{text-align:center;font-weight:500}
+
+/* player bar */
+.odPlayer{position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--paper,#fffdf6);border-top:1px solid var(--line);padding:8px 20px max(12px,env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(36,59,53,.06)}
+html[data-theme=dark] .odPlayer{background:#221c16}
+.odPlayerIn{max-width:660px;margin:0 auto}
+.odProg{height:3px;background:#e4e7da;margin:0 -20px 8px;overflow:hidden}
+.odProg>i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.odPLab{text-align:center;font:12.5px var(--sans);color:var(--muted);min-height:18px}
+.odCtrl{display:flex;justify-content:center;align-items:center;gap:18px;margin:6px 0}
+.odCtrl button{all:unset;box-sizing:border-box;cursor:pointer;color:var(--green);font-size:22px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;-webkit-tap-highlight-color:transparent}
+html[data-theme=dark] .odCtrl button{color:var(--gold-l,#d8ae68)}
+.odCtrl .odPlay{width:56px;height:56px;background:var(--green);color:#fff;font-size:20px}
+html[data-theme=dark] .odCtrl .odPlay{background:var(--gold,#c9a24e);color:#1b1713}
+.odModes{display:flex;justify-content:center;gap:8px;margin:4px 0 0}
+.odModes button{all:unset;box-sizing:border-box;cursor:pointer;font:600 12px var(--sans);padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.odModes button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+html[data-theme=dark] .odModes button[aria-pressed=true]{background:var(--gold,#c9a24e);color:#1b1713;border-color:var(--gold,#c9a24e)}
+.odWarn{text-align:center;font:11.5px var(--sans);color:var(--muted);margin:4px 0 0;min-height:0}
+
+html.libro #home header .odChip,
+html .odCtrl button,html.libro .odCtrl button,
+html .odModes button,html.libro .odModes button,
+html .odBack,html.libro .odBack{box-shadow:none!important}
+
+/* mock collection */
+.odMockCol{margin-top:22px}
+.odMockCol h2{font:400 26px var(--serif);margin:0 0 8px}
+.odMutedRow{opacity:.55;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+ .odProg>i{transition:none}
+}
+html.libro .odBack,html .odBack,html.libro #odView .odBack{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  min-height:0!important;padding:8px 2px!important;width:auto;border-radius:0!important;
+  color:var(--green)!important;font:600 15.5px var(--sans)!important}
+html[data-theme=dark] .odBack,html[data-theme=dark].libro .odBack{color:var(--gold-l,#d8ae68)!important}
+html.libro .odCtrl button:not(.odPlay),html .odCtrl button:not(.odPlay){
+  background:transparent!important;border:0!important;box-shadow:none!important;min-height:0!important}
