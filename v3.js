@@ -8,6 +8,7 @@ header.prepend(el('<button class="icon menuButton" id="menuButton" aria-label="A
 const brand=header.querySelector('.brand');brand.classList.add('centerBrand');
 document.body.append(el(`<div id="drawerShade" hidden></div>`));
 const ITEMS=[
+ ['☀','Empieza tu día aquí',()=>MO.openPrayer('oracion-empezar-dia')],
  ['✠','Evangelio del día',()=>MO.openGospel()],
  ['✿','Rosario del día',()=>MO.openPrayer('__rosary')],
  ['❀','Rosario completo',()=>MO.openPrayer('rosario-completo')],

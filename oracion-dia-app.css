@@ -1,0 +1,55 @@
+/* Mis oraciones v3.1 (30) · Oración para empezar el día (de preview-oracion-dia).
+   Banner matutino bajo la cabecera (la corona de Adviento no se toca). */
+:root{--od-sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+
+#home{position:relative}
+#home header{z-index:21;position:relative}
+.odBanHost{position:relative;height:0;z-index:20;pointer-events:none}
+.odBan{
+  pointer-events:none;display:flex;align-items:center;gap:2px;
+  margin:8px 12px 0;padding:0 4px 0 0;
+  background:linear-gradient(170deg,#fffdf7 0%,#f7f0df 100%);
+  border:1px solid var(--gold-s,#d9c08a);border-radius:16px;
+  box-shadow:inset 0 0 0 4px rgba(255,253,247,.92),inset 0 0 0 5px rgba(168,134,75,.22),0 8px 22px -10px rgba(110,80,30,.4);
+  transform:translateY(-130%);opacity:0;visibility:hidden;
+  transition:transform .5s cubic-bezier(.2,.8,.25,1),opacity .45s ease,visibility 0s linear .5s;
+}
+.odBan.on{pointer-events:auto;transform:none;opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.25,1),opacity .4s ease,visibility 0s}
+html[data-theme=dark] .odBan{
+  background:linear-gradient(170deg,#2c251c,#1d1914);
+  box-shadow:inset 0 0 0 4px #1d1914,inset 0 0 0 5px rgba(212,175,90,.35),0 8px 22px -8px rgba(0,0,0,.55);
+}
+.odBanOpen{all:unset;box-sizing:border-box;flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px 8px 8px 12px;min-height:44px;-webkit-tap-highlight-color:transparent}
+html .odBanOpen,html.libro .odBanOpen{background:transparent!important;border:0!important;box-shadow:none!important;min-height:44px!important;border-radius:0!important;color:inherit!important;padding:8px 8px 8px 12px!important}
+.odBanTx{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.2;letter-spacing:.01em;color:var(--ink);text-align:left}
+.odSun{width:28px;height:28px;flex:none;color:#c9962a;display:grid;place-items:center}
+.odSun svg{width:28px;height:28px;display:block;overflow:visible}
+.odSunRays{transform-origin:12px 12px;animation:odSunSpin 22s linear infinite}
+.odSunCore{transform-origin:12px 12px;animation:odSunPulse 2.8s ease-in-out infinite}
+@keyframes odSunSpin{to{transform:rotate(360deg)}}
+@keyframes odSunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+html[data-theme=dark] .odSun{color:var(--gold-l,#d8ae68)}
+.odBanX{all:unset;box-sizing:border-box;flex:none;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;border-radius:50%;color:var(--muted);font:600 16px/1 var(--od-sans);-webkit-tap-highlight-color:transparent}
+html .odBanX,html.libro .odBanX{background:transparent!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:0!important;width:36px!important;border-radius:50%!important;color:var(--muted)!important}
+.odBanX:focus-visible,.odBanOpen:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* escritorio: la cabecera del inicio está oculta; el banner va arriba del contenido, a ancho completo */
+html.desk .odBanHost{grid-column:1/-1;top:0}
+html.desk .odBan{margin:0 0 18px;max-width:720px}
+
+/* fresco en la ficha de esta oración (mismo filete que la prueba) */
+#reader .odFr{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;width:100%;margin:8px 0 8px;
+  border-radius:18px;background:#2b241a;
+  box-shadow:0 0 0 2px var(--gold,#b08a2d),0 0 0 5px var(--paper,#fffcf4),0 0 0 6.5px var(--gold-s,#d9c08a),0 8px 22px rgba(40,28,10,.18)}
+html[data-theme=dark] #reader .odFr{box-shadow:0 0 0 2px var(--gold,#c9a24e),0 0 0 5px #17130e,0 0 0 6.5px rgba(212,175,90,.45),0 8px 22px rgba(0,0,0,.5)}
+#reader .odFr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:saturate(.95) sepia(.06);display:block}
+#reader .odFr::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,240,200,.35),inset 0 0 28px rgba(30,20,5,.25);pointer-events:none}
+#reader .odCred{display:block;font:11px/1.35 var(--od-sans);color:var(--muted);text-decoration:none;margin:0 0 14px;text-align:center}
+#reader a.odCred:hover{text-decoration:underline}
+#passages p .odLab{display:block;font:600 11px var(--od-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+
+@media (prefers-reduced-motion:reduce){
+ .odBan{transition:none;transform:none}
+ .odBan:not(.on){opacity:0;visibility:hidden}
+ .odSunRays,.odSunCore{animation:none!important}
+}
