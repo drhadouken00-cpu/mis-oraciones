@@ -1,5 +1,7 @@
 /* Prueba · Oración para empezar el día · página sin enlazar.
-   No toca la app, ni el SW, ni localStorage (solo LEE theme/moLang para empezar con tus ajustes). */
+   No toca la app, ni el SW, ni localStorage (solo LEE theme/moLang para empezar con tus ajustes).
+   El visto del banner es solo en memoria. En la app irá una clave nueva y aditiva: diaBannerVisto = "AAAA-MM-DD".
+   No se renombra ni se borra ninguna clave existente. */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
@@ -7,10 +9,15 @@ const Q=new URLSearchParams(location.search);
 let LS={};try{LS={theme:localStorage.getItem('theme'),lang:localStorage.getItem('moLang')}}catch(e){}
 const st={lang:Q.get('lang')||(LS.lang==='en'?'en':'es'),
   theme:Q.get('theme')||LS.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),
-  place:Q.get('place')||'menu', /* menu | chip | list */
+  /* hora simulada: por defecto mañana, para ver el banner al abrir la prueba */
+  simHour:8, simMin:0, seen:null,
   i:0, playing:false, mode:'voice'};
 const REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ix=()=>st.lang==='en'?1:0;
+
+/* Ventana del banner: de 6:00 inclusive a 12:00 exclusive, hora local.
+   Visible unos 5,5 s; si se ignora, se recoge. Como mucho una vez al día. */
+const MORNING_START=6, MORNING_END=12, BANNER_MS=5500, STAY=Q.get('stay')==='1';
 
 /* Textos: las cuatro oraciones, en español tal cual (con el punto de la nº 3).
    El inglés es una traducción fiel, marcada como tal. Nunca se atribuyen al usuario.
@@ -43,15 +50,17 @@ const FR={
 
 const T={
 es:{title:'Prueba · Oración para empezar el día',sub:'Página sin enlazar: no cambia la app ni tus datos.',
- rec:'Recomendación: que esté en la biblioteca (en «☀ Día») y en el menú ☰. Así no se alarga la pantalla de inicio. El icono de la cabecera es una alternativa, pero ahora mismo esa esquina la ocupa la corona de Adviento.',
- how:'Elige cómo te gustaría encontrarla, y ábrela desde ahí:',
- place:{menu:'☰ En el menú',chip:'Icono en la cabecera',list:'Solo en la lista'},
- ctx:{menu:'Así se vería el inicio. El atajo está en el menú ☰, junto a las demás oraciones. La lista de abajo también la incluye.',
-      chip:'Así se vería un icono ☀ en la cabecera, a la izquierda de la corona de Adviento, sin añadir altura. En Adviento las dos cosas coinciden en esa esquina.',
-      list:'Así se vería solo en la biblioteca, etiquetada como oración del día. No aparece en la cabecera ni en el menú.'},
+ rec:'Así quedaría: un banner fino por la mañana (de 6:00 a 12:00, hora local), el atajo «☀ Empieza tu día aquí» arriba del todo en el menú ☰, y la oración también en la biblioteca. La corona de Adviento se queda sola en la cabecera.',
+ how:'Prueba la hora del día. El banner baja un momento; si lo tocas se abre la oración, si lo cierras o lo dejas, se recoge. En esta prueba el «visto» es solo en memoria (en la app sería la clave nueva diaBannerVisto, sin tocar las demás).',
+ morning:'Mañana (8:00)',afternoon:'Tarde (16:00)',replay:'Ver el banner otra vez',
+ clock:(h,m,on,seen)=>`Ventana: de 6:00 a 12:00 · hora simulada: ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`+(on?' · el banner está a la vista.':(seen?' · ya lo has visto hoy.':' · fuera de la ventana, no aparece.')),
+ ctx:'La corona queda en la cabecera. El solecito no comparte ese sitio: baja en el banner y también está arriba del menú.',
+ banner:'Empieza tu día aquí',bannerOpen:'Abrir la oración para empezar el día',bannerClose:'Cerrar',
+ wreath:'Corona de Adviento (en esta prueba es decorativa)',
  name:'Oración para empezar el día',eyebrow:'Oración de la mañana',open:'Abrir la oración',
  listSub:'Oración de la mañana · unos 2 min',day:'☀ Día',
- menuItems:[['✠','Evangelio del día'],['☀','Oración para empezar el día'],['✿','Rosario del día'],['❀','Rosario completo'],['♱','Coronilla de la Divina Misericordia'],['☀','Ángelus']],
+ menuTop:'Empieza tu día aquí',
+ menuItems:[['✠','Evangelio del día'],['✿','Rosario del día'],['❀','Rosario completo'],['♱','Coronilla de la Divina Misericordia'],['☀','Ángelus']],
  back:'‹  Inicio',listen:'Escuchar',manual:'Leer yo',prev:'Anterior',next:'Siguiente',play:'Reproducir',pause:'Pausar',
  status:(i,n)=>`Paso ${i} de ${n}`,done:'Has terminado. Amén.',
  noVoice:'En este dispositivo no hay voz; puedes leerla tú, pulsando cada frase o ‹ ›.',
@@ -59,15 +68,17 @@ es:{title:'Prueba · Oración para empezar el día',sub:'Página sin enlazar: no
  tr:'',credSum:'Créditos y fuentes',
  cred:'Las cuatro oraciones son devoción popular / tradición oral (circulan en un anuncio anónimo de Instagram). No son de nadie en concreto. El Padre nuestro, el Ave María y el Gloria son los mismos textos que ya tiene la app. El fresco de cabecera es la Resurrección de Piero della Francesca (h. 1463–1465), dominio público, vía Wikimedia Commons; es el que ya usa la app en el misterio glorioso de la Resurrección.'},
 en:{title:'Preview · Prayer to begin the day',sub:'Unlinked page: it does not change the app or your data.',
- rec:'Recommendation: keep it in the library (under “☀ Day”) and in the ☰ menu. That way the home screen does not grow taller. A header icon is an alternative, but that corner is already taken by the Advent wreath.',
- how:'Choose how you would like to find it, and open it from there:',
- place:{menu:'☰ In the menu',chip:'Icon in the header',list:'In the list only'},
- ctx:{menu:'This is how the home would look. The shortcut is in the ☰ menu, with the other prayers. The list below also includes it.',
-      chip:'This is how a ☀ icon would look in the header, to the left of the Advent wreath, with no extra height. In Advent both would share that corner.',
-      list:'This is how it would look only in the library, tagged as a daytime prayer. It does not appear in the header or the menu.'},
+ rec:'This is how it would look: a slim banner in the morning (from 6:00 to 12:00, local time), the shortcut “☀ Start your day here” at the very top of the ☰ menu, and the prayer also in the library. The Advent wreath keeps the header to itself.',
+ how:'Try the time of day. The banner slides down for a moment; tap it to open the prayer, or close it or leave it and it retracts. In this preview, “already seen” is memory-only (in the app it would be a new diaBannerVisto key, leaving every other key untouched).',
+ morning:'Morning (8:00)',afternoon:'Afternoon (16:00)',replay:'Show the banner again',
+ clock:(h,m,on,seen)=>`Window: 6:00 to 12:00 · simulated time: ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`+(on?' · the banner is in view.':(seen?' · you have already seen it today.':' · outside the window, it does not appear.')),
+ ctx:'The wreath stays in the header. The little sun does not share that corner: it comes down in the banner, and it is also at the top of the menu.',
+ banner:'Start your day here',bannerOpen:'Open the prayer to begin the day',bannerClose:'Close',
+ wreath:'Advent wreath (decorative in this preview)',
  name:'Prayer to begin the day',eyebrow:'Morning prayer',open:'Open the prayer',
  listSub:'Morning prayer · about 2 min',day:'☀ Day',
- menuItems:[['✠','Gospel of the day'],['☀','Prayer to begin the day'],['✿','Rosary of the day'],['❀','Complete rosary'],['♱','Chaplet of Divine Mercy'],['☀','The Angelus']],
+ menuTop:'Start your day here',
+ menuItems:[['✠','Gospel of the day'],['✿','Rosary of the day'],['❀','Complete rosary'],['♱','Chaplet of Divine Mercy'],['☀','The Angelus']],
  back:'‹  Home',listen:'Listen',manual:'Read myself',prev:'Previous',next:'Next',play:'Play',pause:'Pause',
  status:(i,n)=>`Step ${i} of ${n}`,done:'You have finished. Amen.',
  noVoice:'There is no voice on this device; you can read it yourself by tapping a line or ‹ ›.',
@@ -129,6 +140,7 @@ function paintReader(scroll){
  if(st.mode==='voice'&&!canSpeak())$('odWarn').textContent=l.noVoice;
 }
 function openOd(from){
+ hideBanner(true);
  st.i=0;st.playing=false;cancelVoice();
  const v=$('odView');v.hidden=false;document.body.style.overflow='hidden';v.scrollTop=0;
  paintReader(false);$('odBack').focus({preventScroll:true});
@@ -146,32 +158,108 @@ $('odPrev').onclick=()=>{if(st.i>0){st.i--;if(st.playing)speakCurrent();paintRea
 $('odNext').onclick=()=>{if(st.i<parts().length-1){st.i++;if(st.playing)speakCurrent();paintReader(true)}};
 $('odListen').onclick=()=>{st.mode='voice';if(!canSpeak()){$('odWarn').textContent=L().noVoice}paintReader()};
 $('odManual').onclick=()=>{st.mode='manual';st.playing=false;cancelVoice();paintReader()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('odView').hidden)closeOd()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('odView').hidden)closeOd();else if(bannerOn())hideBanner(true)}});
+
+/* ---------- morning banner (decorative timing; not prayer animation) ---------- */
+function pad(n){return String(n).padStart(2,'0')}
+function todayKey(){
+ const d=new Date();
+ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function isMorning(){const t=st.simHour+st.simMin/60;return t>=MORNING_START&&t<MORNING_END}
+function bannerOn(){return $('odBan').classList.contains('on')}
+let banTimer=null,banTok=0;
+function hideBanner(mark){
+ const el=$('odBan');
+ el.classList.remove('on');
+ el.setAttribute('aria-hidden','true');
+ if(mark)st.seen=todayKey();
+ clearTimeout(banTimer);banTimer=null;
+ paintClock();
+}
+function showBanner(){
+ const el=$('odBan');
+ el.setAttribute('aria-hidden','false');
+ if(REDUCED){el.classList.add('on');}
+ else{el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
+ clearTimeout(banTimer);
+ const tok=++banTok;
+ if(!STAY){banTimer=setTimeout(()=>{if(tok===banTok)hideBanner(true)},BANNER_MS)}
+ paintClock();
+}
+function maybeBanner(){
+ if(!isMorning()||st.seen===todayKey()){if(bannerOn())hideBanner(false);paintClock();return}
+ if(!bannerOn())showBanner();else paintClock();
+}
+function paintClock(){
+ const l=L();
+ $('pvClock').textContent=l.clock(st.simHour,st.simMin,bannerOn(),st.seen===todayKey());
+}
+
+/* swipe up to dismiss */
+(function(){
+ const el=$('odBan');let y0=null,t0=0;
+ el.addEventListener('touchstart',e=>{const t=e.changedTouches[0];y0=t.clientY;t0=Date.now()},{passive:true});
+ el.addEventListener('touchend',e=>{
+  if(y0==null)return;const t=e.changedTouches[0],dy=t.clientY-y0,dt=Date.now()-t0;y0=null;
+  if(dy<-36&&dt<800){e.preventDefault();hideBanner(true)}
+ },{passive:false});
+})();
+$('odBanOpen').onclick=()=>openOd('banner');
+$('odBanX').onclick=e=>{e.stopPropagation();hideBanner(true)};
 
 /* ---------- drawer (maqueta) ---------- */
 function fillMenu(){
- const ul=$('drawerUl');ul.innerHTML='';
- L().menuItems.forEach((it,k)=>{
+ const ul=$('drawerUl'),l=L();ul.innerHTML='';
+ const top=document.createElement('li'),tb=document.createElement('button');
+ tb.type='button';tb.className='odMenu';
+ tb.innerHTML='<span class="dIcon" aria-hidden="true">☀</span><span></span>';
+ tb.lastChild.textContent=l.menuTop;
+ tb.onclick=()=>{closeDrawer();openOd('menu')};
+ top.append(tb);ul.append(top);
+ l.menuItems.forEach(it=>{
   const li=document.createElement('li'),b=document.createElement('button');
   b.type='button';b.innerHTML='<span class="dIcon" aria-hidden="true"></span><span></span>';
   b.firstChild.textContent=it[0];b.lastChild.textContent=it[1];
-  if(k===1){b.className='odMenu';b.onclick=()=>{closeDrawer();openOd('menu')}}
-  else b.tabIndex=-1;
+  b.tabIndex=-1;
   li.append(b);ul.append(li);
  });
 }
-function openDrawer(){if(st.place!=='menu'&&st.place!=='list'){/* chip can still open menu? keep working */}
- $('drawer').classList.add('open');$('drawer').setAttribute('aria-hidden','false');$('drawerShade').hidden=false}
-function closeDrawer(){$('drawer').classList.remove('open');$('drawer').setAttribute('aria-hidden','true');$('drawerShade').hidden=true}
+function openDrawer(){
+ $('drawer').classList.add('open');$('drawer').setAttribute('aria-hidden','false');$('drawerShade').hidden=false;
+ $('menuButton').setAttribute('aria-expanded','true');
+}
+function closeDrawer(){
+ $('drawer').classList.remove('open');$('drawer').setAttribute('aria-hidden','true');$('drawerShade').hidden=true;
+ $('menuButton').setAttribute('aria-expanded','false');
+}
 $('menuButton').onclick=()=>{fillMenu();openDrawer()};
 $('drawerShade').onclick=closeDrawer;
 
 /* ---------- home mock ---------- */
 function paintHome(){
  const l=L();
- $('odChip').hidden=st.place!=='chip';
+ $('advBtn').setAttribute('aria-label',l.wreath);
+ $('advBtn').title=l.wreath;
+ $('odBanTx').textContent=l.banner;
+ $('odBanOpen').setAttribute('aria-label',l.bannerOpen);
+ $('odBanX').setAttribute('aria-label',l.bannerClose);
  $('odRow').onclick=()=>openOd('list');
  $('odRow').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openOd('list')}};
+}
+function paintSim(){
+ const l=L();
+ const morning=isMorning();
+ $('pvSim').innerHTML=
+  `<button type="button" data-k="morning" aria-pressed="${morning}">${l.morning}</button>`+
+  `<button type="button" data-k="afternoon" aria-pressed="${!morning}">${l.afternoon}</button>`+
+  `<button type="button" data-k="replay">${l.replay}</button>`;
+ $('pvSim').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k;
+  if(k==='morning'){st.simHour=8;st.simMin=0;paint();maybeBanner()}
+  else if(k==='afternoon'){st.simHour=16;st.simMin=0;if(bannerOn())hideBanner(false);paint()}
+  else{st.seen=null;showBanner();paint()}
+ });
 }
 function paint(){
  const h=document.documentElement,l=L();
@@ -182,19 +270,18 @@ function paint(){
  $('pvTitle').textContent=l.title;$('pvSub').textContent=l.sub;
  $('pvRec').innerHTML=l.rec.replace(/^([^:]+:)/,'<b>$1</b>');
  $('pvHow').textContent=l.how;
- $('pvSim').innerHTML=['menu','chip','list'].map(k=>`<button type="button" data-p="${k}" aria-pressed="${st.place===k}">${l.place[k]}</button>`).join('');
- $('pvSim').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.place=b.dataset.p;closeOd();closeDrawer();paint()});
- $('ctxNote').textContent=l.ctx[st.place];
+ $('ctxNote').textContent=l.ctx;
  $('odName').textContent=l.name;$('odSub').textContent=l.listSub;
  $('odRow').setAttribute('aria-label',l.name);
  if(!$('odView').hidden)paintReader(false);
  $('odBack').textContent=l.back;
  $('credSum').textContent=l.credSum;
  const lib=$('odLib');if(lib)lib.textContent=st.lang==='en'?'Your library':'Tu biblioteca';
- fillMenu();paintHome();
+ paintSim();paintClock();fillMenu();paintHome();
 }
 document.querySelectorAll('.langToggle button').forEach(b=>b.onclick=()=>{st.lang=b.lang;st.playing=false;cancelVoice();st.i=0;paint()});
 $('themeToggle').onclick=()=>{st.theme=st.theme==='dark'?'light':'dark';paint()};
-$('odChip').onclick=()=>openOd('chip');
 paint();
+maybeBanner();
+if(Q.get("drawer")==="1")openDrawer();
 })();

@@ -6,6 +6,7 @@ body{padding-bottom:40px}
 html[data-theme=dark] .pvBanner strong{color:var(--gold-l,#d8ae68)}
 .pvRec{margin:8px 0 6px;padding:10px 12px;border:1px solid var(--gold-s,#d9c08a);border-radius:14px;background:color-mix(in srgb,var(--gold) 8%,transparent);font:13px/1.45 var(--sans);color:var(--ink)}
 .pvRec b{color:var(--green)}html[data-theme=dark] .pvRec b{color:var(--gold-l,#d8ae68)}
+.pvClock{font:12.5px/1.4 var(--sans);color:var(--ink);margin:4px 0 0}
 .pvSim{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 .pvSim button{font:600 12px var(--sans);padding:6px 10px;border:1px solid var(--gold-s,#d9c08a);border-radius:999px;background:var(--paper,#fffcf4);color:var(--ink);cursor:pointer;min-height:32px;box-shadow:none}
 .pvSim button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
@@ -19,23 +20,58 @@ html[data-theme=dark] .pvNotes summary{color:var(--gold-l,#d8ae68)}
 html[data-theme=dark] .pvNotes a{color:var(--gold-l,#d8ae68)}
 .trNote{font:italic 12.5px/1.4 var(--sans);color:var(--muted);margin:0 0 8px}
 
-/* chip in the header: no extra height (absolute, like the Advent wreath) */
+/* corona de Adviento en la cabecera (decorativa en esta prueba: la corona manda, sin icono ☀) */
 .centerBrand{position:relative}
-.odChip{all:unset;box-sizing:border-box;position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:50%;color:var(--green);-webkit-tap-highlight-color:transparent}
-.odChip[hidden]{display:none!important}
-.odChip:focus-visible{outline:2px solid var(--gold)}
-html .odChip,html.libro .odChip{box-shadow:none!important;background:transparent!important;border:0!important;padding:0!important;min-height:0!important}
-.odChip svg{width:28px;height:28px;display:block}
-html[data-theme=dark] .odChip{color:var(--gold-l,#d8ae68)}
-/* during Advent the wreath already uses the right side: the chip sits just to its left */
-.odChip.withWreath{right:46px}
+.advBtn{all:unset;box-sizing:border-box;position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;pointer-events:none}
+.advBtn svg{width:38px;height:38px;overflow:visible;display:block}
+html .advBtn,html.libro .advBtn,html.libro .centerBrand .advBtn{box-shadow:none!important;background:transparent!important;border:0!important;padding:0!important;min-height:0!important;border-radius:50%;color:inherit}
+.advDot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#d9a63a;box-shadow:0 0 0 2px var(--bg,#f8f5ed);animation:advPulse 1.8s ease-in-out infinite;pointer-events:none}
+html[data-theme=dark] .advDot{box-shadow:0 0 0 2px #17130e}
+.advDot[hidden]{display:none}
+@keyframes advPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.7}}
+.advFl{transform-box:fill-box;transform-origin:50% 100%;animation:advFlick 2.6s ease-in-out infinite}
+@keyframes advFlick{0%{transform:scale(1,1) skewX(0)}12%{transform:scale(.94,1.06) skewX(2.5deg)}27%{transform:scale(1.04,.95) skewX(-2deg)}41%{transform:scale(.96,1.08) skewX(1.5deg)}58%{transform:scale(1.05,.97) skewX(-1.8deg)}73%{transform:scale(.97,1.04) skewX(2deg)}100%{transform:scale(1,1) skewX(0)}}
+.advGl{animation:advGlow 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes advGlow{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+
+/* banner de la mañana: bajo la cabecera, sobre el logo; no cubre la corona ni empuja el contenido */
+#home{position:relative}
+#home header{z-index:21}
+.odBanHost{position:relative;height:0;z-index:20;pointer-events:none}
+.odBan{
+  pointer-events:none;display:flex;align-items:center;gap:2px;
+  margin:8px 12px 0;padding:0 4px 0 0;
+  background:linear-gradient(170deg,#fffdf7 0%,#f7f0df 100%);
+  border:1px solid var(--gold-s,#d9c08a);border-radius:16px;
+  box-shadow:inset 0 0 0 4px rgba(255,253,247,.92),inset 0 0 0 5px rgba(168,134,75,.22),0 8px 22px -10px rgba(110,80,30,.4);
+  transform:translateY(-130%);opacity:0;visibility:hidden;
+  transition:transform .5s cubic-bezier(.2,.8,.25,1),opacity .45s ease,visibility 0s linear .5s;
+}
+.odBan.on{pointer-events:auto;transform:none;opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.25,1),opacity .4s ease,visibility 0s}
+html[data-theme=dark] .odBan{
+  background:linear-gradient(170deg,#2c251c,#1d1914);
+  box-shadow:inset 0 0 0 4px #1d1914,inset 0 0 0 5px rgba(212,175,90,.35),0 8px 22px -8px rgba(0,0,0,.55);
+}
+.odBanOpen{all:unset;box-sizing:border-box;flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px 8px 8px 12px;min-height:44px;-webkit-tap-highlight-color:transparent}
+html .odBanOpen,html.libro .odBanOpen{background:transparent!important;border:0!important;box-shadow:none!important;min-height:44px!important;border-radius:0!important;color:inherit!important;padding:8px 8px 8px 12px!important}
+.odBanTx{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.2;letter-spacing:.01em;color:var(--ink);text-align:left}
+.odSun{width:28px;height:28px;flex:none;color:#c9962a;display:grid;place-items:center}
+.odSun svg{width:28px;height:28px;display:block;overflow:visible}
+.odSunRays{transform-origin:12px 12px;animation:odSunSpin 22s linear infinite}
+.odSunCore{transform-origin:12px 12px;animation:odSunPulse 2.8s ease-in-out infinite}
+@keyframes odSunSpin{to{transform:rotate(360deg)}}
+@keyframes odSunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+html[data-theme=dark] .odSun{color:var(--gold-l,#d8ae68)}
+.odBanX{all:unset;box-sizing:border-box;flex:none;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;border-radius:50%;color:var(--muted);font:600 16px/1 var(--sans);-webkit-tap-highlight-color:transparent}
+html .odBanX,html.libro .odBanX{background:transparent!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:0!important;width:36px!important;border-radius:50%!important;color:var(--muted)!important}
+.odBanX:focus-visible,.odBanOpen:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* mock list row highlight */
 .prayerRow.odRow{border:1px solid var(--gold-s,#d9c08a);border-radius:16px;padding:14px 12px;margin:8px 0;background:color-mix(in srgb,var(--gold) 7%,transparent)}
 .prayerRow.odRow .mark{background:var(--green);color:#fff}
 html[data-theme=dark] .prayerRow.odRow .mark{background:var(--gold,#c9a24e);color:#1b1713}
 
-/* drawer highlight for the new item */
+/* drawer highlight for the new top item */
 #drawer li button.odMenu{background:color-mix(in srgb,var(--gold) 14%,transparent)}
 #drawer .drawerHead{background:#e9eddf}
 html[data-theme=dark] #drawer .drawerHead{background:#2b231a}
@@ -83,7 +119,7 @@ html[data-theme=dark] .odCtrl .odPlay{background:var(--gold,#c9a24e);color:#1b17
 html[data-theme=dark] .odModes button[aria-pressed=true]{background:var(--gold,#c9a24e);color:#1b1713;border-color:var(--gold,#c9a24e)}
 .odWarn{text-align:center;font:11.5px var(--sans);color:var(--muted);margin:4px 0 0;min-height:0}
 
-html.libro #home header .odChip,
+html.libro #home header .advBtn,
 html .odCtrl button,html.libro .odCtrl button,
 html .odModes button,html.libro .odModes button,
 html .odBack,html.libro .odBack{box-shadow:none!important}
@@ -94,7 +130,10 @@ html .odBack,html.libro .odBack{box-shadow:none!important}
 .odMutedRow{opacity:.55;pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){
- .odProg>i{transition:none}
+ .odProg>i,.odBan{transition:none}
+ .odSunRays,.odSunCore,.advFl,.advGl,.advDot{animation:none!important}
+ .odBan{transform:none}
+ .odBan:not(.on){opacity:0;visibility:hidden}
 }
 html.libro .odBack,html .odBack,html.libro #odView .odBack{
   background:transparent!important;border:0!important;box-shadow:none!important;
