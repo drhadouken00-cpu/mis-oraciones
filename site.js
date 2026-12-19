@@ -14,8 +14,12 @@ const APK='https://github.com/drhadouken00-cpu/mis-oraciones/releases/latest/dow
 const showDl=!iOS&&!inApk;
 const root=document.documentElement;
 root.classList.toggle('moIOS',iOS);root.classList.toggle('moApk',inApk);root.classList.toggle('moDl',showDl);root.classList.toggle('moAndroid',android&&!inApk);
+root.classList.toggle('moWeb',!inApk);
+root.classList.toggle('standalone',!inApk&&(matchMedia('(display-mode:standalone)').matches||navigator.standalone===true));
 const mk=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 const home=$('home');if(!home)return;
+if(!inApk){const daily=$('todayCards')?.querySelector('.daily'),streak=$('streak');if(daily&&streak)daily.append(streak)}
+if(!inApk){const blood=$('tileSangre'),timer=$('tileTimer');if(blood&&timer)timer.after(blood)}
 const goHome=()=>{for(const b of [$('back'),...document.querySelectorAll('#timerView .back,#searchView .back')])if(b&&b.offsetParent){b.click();break}};
 const toHomeSel=(sel,top)=>{goHome();setTimeout(()=>{const t=sel&&document.querySelector(sel);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});else if(top)scrollTo({top:0,behavior:'smooth'})},60)};
 
@@ -42,7 +46,7 @@ if(showDl){
   <li>${T('Pulsa «Instalar». Para actualizar, instala la nueva versión encima, sin desinstalar: no pierdes nada.','Tap “Install”. To update, install the new version on top without uninstalling: nothing is lost.')}</li>
   <li>${T('Lo que guardaste en la web no pasa solo a la app: usa Ajustes › Copia de seguridad (Exportar aquí, Importar en la app).','What you saved on the web does not move to the app by itself: use Settings › Backup (Export here, Import in the app).')}</li>
  </ol></details></section>`);
- const col=home.querySelector('.collection');home.insertBefore(dl,col||null);
+ const end=home.querySelector('footer');home.insertBefore(dl,end||null);
  const goDl=()=>toHomeSel('#getApk');
  // Enlace discreto en el menú y en Ajustes
  const ul=document.querySelector('#drawer ul');
@@ -72,7 +76,10 @@ function build(){
  const links=nav.querySelector('.snLinks');
  for(const [k,t,f] of L){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=t;b.onclick=f;if(k==='apk')b.className='snApk';links.append(b)}
  nav.querySelector('.snBrand').onclick=L[0][2];
- nav.querySelector('.snMore').onclick=()=>{if(MO.openDrawer)MO.openDrawer();else $('menuButton')?.click()};
+ const more=nav.querySelector('.snMore');more.onclick=()=>{if(MO.openDrawer)MO.openDrawer();else $('menuButton')?.click()};
+ nav.querySelector('.snIn').prepend(more);
+ more.setAttribute('aria-label',T('Abrir menú','Open menu'));
+ more.innerHTML='☰ <span>'+T('Menú','Menu')+'</span>';
  document.body.prepend(nav);
  const F=[[T('Créditos de textos, cuadros y música','Credits for texts, paintings and music'),()=>{$('settingsDialog')?.showModal();setTimeout(()=>document.querySelector('#settingsDialog .v8credits')?.scrollIntoView({block:'start'}),60)}],
   [T('Ajustes','Settings'),()=>$('settingsDialog')?.showModal()],[T('Alarmas','Alarms'),()=>MO.openAlarms&&MO.openAlarms()],[T('Copia de seguridad','Backup'),()=>MO.openBackup&&MO.openBackup()]];

@@ -1,0 +1,180 @@
+/* Variante web. No se aplica al WebView del APK ni a la lectura inmersiva. */
+html.libro.moWeb{
+ --mo-radius:20px; --mo-surface:var(--paper); --mo-edge:var(--gold-s);
+ --mo-depth:0 12px 30px -23px #62471e55;
+}
+html.libro.moWeb[data-theme=dark]{--mo-depth:0 12px 30px -22px #000b}
+@supports (background:color-mix(in srgb,white,transparent)){
+ html.libro.moWeb{--mo-surface:color-mix(in srgb,var(--paper) 89%,transparent)}
+}
+html.libro.moWeb #home{
+ padding-inline-start:max(16px,env(safe-area-inset-left));
+ padding-inline-end:max(16px,env(safe-area-inset-right));
+}
+html.libro.moWeb #home>.intro{padding-block:12px 0}
+html.libro.moWeb #home>.intro::after{margin-bottom:20px}
+html.libro.moWeb #todayCards{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;margin:12px 0 0;align-items:stretch;
+}
+html.libro.moWeb #todayCards>.tiles{display:contents}
+html.libro.moWeb #todayCards>*,
+html.libro.moWeb #todayCards>.tiles>.tile{
+ grid-column:1/-1;grid-row:auto;min-width:0;margin:0;
+}
+html.libro.moWeb #todayCards>.tiles>button.tile{grid-column:span 1}
+html.libro.moWeb #todayCards>.tiles>button.tile[hidden],
+html.libro.moWeb #todayCards>[hidden]{display:none!important}
+html.libro.moWeb #home :is(.featured.daily,.tiles>.tile,#bibliaCard,.nightTip,.getApk,.libraryItem){
+ border:1px solid var(--mo-edge);border-image:none;border-radius:var(--mo-radius);
+ box-shadow:var(--mo-depth);background:var(--mo-surface);
+}
+html.libro.moWeb #todayCards>.featured.daily{
+ position:relative;min-width:0;align-self:stretch;
+ padding:clamp(20px,3vw,34px);overflow:hidden;
+ background:var(--paper);
+ background:linear-gradient(138deg,var(--paper),color-mix(in srgb,var(--paper) 88%,var(--gold)));
+}
+html.libro.moWeb .featured.daily p{position:relative;z-index:1;margin:7px 0 14px}
+html.libro.moWeb .featured.daily .eyebrow{position:relative;z-index:1;color:var(--green);font-size:10px}
+html.libro.moWeb .featured.daily .cardButtons{position:relative;z-index:1}
+html.libro.moWeb .featured.daily .flower{pointer-events:none}
+html.libro.moWeb #todayCards #streak{margin:8px 0 0;text-align:left;font-size:15px}
+html.libro.moWeb #todayCards>.tiles>button.tile{
+ display:grid;grid-template-rows:58px auto 1fr;align-content:start;
+ gap:3px;padding:12px;text-align:left;min-height:0;
+}
+html.libro.moWeb #todayCards>.tiles>button.tile::before{
+ inset:0 0 auto;height:64px;
+ mask-image:linear-gradient(#000 47%,transparent);
+ -webkit-mask-image:linear-gradient(#000 47%,transparent);
+}
+html.libro.moWeb #todayCards>.tiles>button.tile::after{display:none}
+html.libro.moWeb #todayCards>.tiles>button.tile .tileIcon{
+ position:relative;inset:auto;align-self:end;margin:0 0 4px;
+}
+html.libro.moWeb #todayCards>.tiles>button.tile strong{
+ position:relative;font-size:clamp(19px,2.1vw,25px);overflow-wrap:anywhere;
+}
+html.libro.moWeb #todayCards>.tiles>button.tile small{font-size:13px;line-height:1.35}
+html.libro.moWeb #todayCards>.tiles>.angTile{
+ display:flex;gap:4px;padding:17px 17px 15px;min-height:0;
+}
+html.libro.moWeb #todayCards>.tiles>.angTile::before{inset:0 0 auto 54%;height:100%;
+ mask-image:linear-gradient(90deg,transparent 4%,#000 85%);
+ -webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 85%);opacity:.2;pointer-events:none}
+html.libro.moWeb #todayCards>.tiles>.angTile::after{display:none}
+html.libro.moWeb #todayCards>.tiles>.angTile .tileIcon{
+ position:relative;inset:auto;margin-bottom:3px;
+}
+html.libro.moWeb #todayCards #bibliaCard{
+ display:flex;flex-direction:column;align-items:stretch;
+ padding:20px;text-align:left;gap:0;min-width:0;
+}
+html.libro.moWeb #bibliaCard p{margin-left:0}
+html.libro.moWeb #bibliaCard .bPrimary{box-shadow:none}
+html.libro.moWeb #bibliaCard .bcBible{
+ margin:17px 0 0;padding:13px 0 0;border:0;border-top:1px solid var(--mo-edge);
+}
+html.libro.moWeb #todayCards #stTile{
+ gap:14px;min-height:0;padding:17px;text-align:left;
+}
+html.libro.moWeb .stFrS{width:clamp(60px,19vw,84px)}
+html.libro.moWeb #home>#getApk{
+ margin:24px 0 0;grid-column:1/-1;grid-row:auto;padding:20px 24px;
+ scroll-margin-top:90px;
+}
+html.libro.moWeb #getApk h2{font-size:clamp(23px,3.2vw,29px)}
+html.libro.moWeb #getApk .gaList{display:grid;grid-template-columns:1fr;gap:6px 24px}
+html.libro.moWeb #home>.collection{margin-top:24px;scroll-margin-top:90px}
+html.libro.moWeb #prayerList{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+}
+html.libro.moWeb #home #prayerList>.libraryItem{
+ min-width:0;margin:0;padding:5px 9px;
+}
+html.libro.moWeb #prayerList .prayerRow{border:0;box-shadow:none;margin:0;min-width:0}
+html.libro.moWeb #prayerList .prayerRow .mark{
+ width:36px;height:36px;flex-shrink:0;
+}
+html.libro.moWeb #prayerList .name{min-width:0;overflow-wrap:anywhere}
+html.libro.moWeb #home :is(button,a,[role=button]):focus-visible{
+ outline:2px solid var(--green);outline-offset:3px;
+}
+html.libro.moWeb.standalone #home{padding-bottom:max(34px,env(safe-area-inset-bottom))}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+ html.libro.moWeb.desk .siteNav{
+  background:var(--mo-surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ }
+}
+html.libro.moWeb.desk .snIn{max-width:1190px;padding-inline:30px}
+html.libro.moWeb.desk .snLinks{display:none}
+html.libro.moWeb.desk #home{
+ max-width:1190px;display:grid;grid-template-columns:minmax(0,1fr);
+ padding:25px 30px 75px;
+}
+html.libro.moWeb.desk #home>.intro{
+ margin:0 auto;width:min(760px,100%);align-self:auto;padding:0;
+ grid-template-columns:142px minmax(0,1fr);column-gap:28px;
+}
+html.libro.moWeb.desk #home>.intro .wEs img{width:142px}
+html.libro.moWeb.desk #home>.intro h1{font-size:clamp(39px,4.8vw,64px);line-height:.96;margin-bottom:8px}
+html.libro.moWeb.desk .heroCta{margin-top:10px}
+html.libro.moWeb.desk #todayCards{
+ grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:3px;
+}
+html.libro.moWeb.desk #todayCards>.featured.daily{grid-column:span 6}
+html.libro.moWeb.desk #todayCards>.tiles>button.tile{grid-column:span 3;padding:16px}
+html.libro.moWeb.desk #todayCards>.tiles>#tileChaplet,
+html.libro.moWeb.desk #todayCards>.tiles>#tileTimer,
+html.libro.moWeb.desk #todayCards>.tiles>#tileSangre,
+html.libro.moWeb.desk #todayCards>.tiles>.angTile{grid-column:span 6}
+html.libro.moWeb.desk #todayCards>#bibliaCard{grid-column:span 7}
+html.libro.moWeb.desk #todayCards>.stTiles>.stTile{grid-column:span 5}
+html.libro.moWeb.desk #getApk .gaList{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.libro.moWeb.desk #prayerList{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.libro.moWeb.desk #home>.getApk .gaQr{flex-basis:88px;width:88px;font-size:10px}
+html.libro.moWeb.desk #home>.getApk .gaQr img{width:88px;height:88px}
+@media (min-width:600px) and (max-width:1023px){
+ html.libro.moWeb #home{padding-inline:24px}
+ html.libro.moWeb #prayerList{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:350px){
+ html.libro.moWeb #todayCards>.tiles>button.tile{grid-column:1/-1}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ html.libro.moWeb #home :is(button.tile,.libraryItem,.hcSec,.gaBtn){
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+ }
+ html.libro.moWeb #home :is(button.tile,.libraryItem):hover{
+  transform:translateY(-2px);border-color:var(--gold);box-shadow:0 14px 22px -18px #62471e66;
+ }
+}
+/* Dos niveles de peso visual, no huecos forzados en los accesos breves. */
+html.libro.moWeb.desk #todayCards>.featured.daily{grid-area:1/1/span 2/span 6}
+html.libro.moWeb.desk #todayCards>.tiles>#tileGospel{grid-area:1/7/2/span 3}
+html.libro.moWeb.desk #todayCards>.tiles>#tileRosary{grid-area:1/10/2/span 3}
+html.libro.moWeb.desk #todayCards>.tiles>#tileChaplet{grid-area:2/7/3/span 3}
+html.libro.moWeb.desk #todayCards>.tiles>#tileTimer{grid-area:2/10/3/span 3}
+html.libro.moWeb.desk #todayCards>.tiles>#tileSangre{grid-column:1/-1}
+html.libro.moWeb:not(.desk) #home>.intro .wEs img{width:min(190px,65%)}
+html.libro.moWeb:not(.desk) #home>.intro .wEn img{width:85px}
+html.libro.moWeb:not(.desk) #home>.intro .wEn b{font-size:36px}
+/* Variante de evaluación: llegar a la oración antes, sin cambiar las acciones. */
+html.libro.moWeb.desk .heroCta{display:none!important}
+html.libro.moWeb.desk #home>.intro{grid-template-columns:104px minmax(0,1fr);width:min(670px,100%);column-gap:22px;padding-top:6px}
+html.libro.moWeb.desk #home>.intro .wEs img{width:104px}
+html.libro.moWeb.desk #home>.intro h1{font-size:clamp(36px,4vw,48px);margin:0}
+html.libro.moWeb.desk #home>.intro::after{margin:11px 0 16px}
+html.libro.moWeb:not(.desk) #home>.intro .wEs img{width:min(132px,48%)}
+html.libro.moWeb:not(.desk) #home>.intro{padding-top:0}
+html.libro.moWeb:not(.desk) #home>header{margin-bottom:13px}
+html.libro.moWeb:not(.desk) #home>.intro::after{margin-bottom:7px}
+html.libro.moWeb:not(.desk) #todayCards>.featured.daily{padding:16px}
+html.libro.moWeb:not(.desk) .featured.daily h2{margin-top:5px;margin-bottom:3px}
+html.libro.moWeb:not(.desk) .featured.daily #dailyText{
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+html.libro.moWeb:not(.desk) .featured.daily .cardButtons button{min-height:44px}
+html.libro.moWeb:not(.desk) #todayCards>.tiles>button.tile{grid-template-rows:44px auto 1fr}
+html.libro.moWeb:not(.desk) #todayCards>.tiles>button.tile::before{height:52px}
