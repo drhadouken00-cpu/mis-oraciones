@@ -72,7 +72,10 @@ function build(){
  const links=nav.querySelector('.snLinks');
  for(const [k,t,f] of L){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=t;b.onclick=f;if(k==='apk')b.className='snApk';links.append(b)}
  nav.querySelector('.snBrand').onclick=L[0][2];
- nav.querySelector('.snMore').onclick=()=>{if(MO.openDrawer)MO.openDrawer();else $('menuButton')?.click()};
+ const more=nav.querySelector('.snMore');more.onclick=()=>{if(MO.openDrawer)MO.openDrawer();else $('menuButton')?.click()};
+ nav.querySelector('.snIn').prepend(more);
+ more.setAttribute('aria-label',T('Abrir menú','Open menu'));
+ more.innerHTML='☰ <span>'+T('Menú','Menu')+'</span>';
  document.body.prepend(nav);
  const F=[[T('Créditos de textos, cuadros y música','Credits for texts, paintings and music'),()=>{$('settingsDialog')?.showModal();setTimeout(()=>document.querySelector('#settingsDialog .v8credits')?.scrollIntoView({block:'start'}),60)}],
   [T('Ajustes','Settings'),()=>$('settingsDialog')?.showModal()],[T('Alarmas','Alarms'),()=>MO.openAlarms&&MO.openAlarms()],[T('Copia de seguridad','Backup'),()=>MO.openBackup&&MO.openBackup()]];
@@ -84,9 +87,35 @@ function build(){
  if(intro){const c=mk(`<div class="heroCta"><button type="button" class="hcMain">▶ &nbsp;${T('Oración del día','Prayer of the day')}</button><button type="button" class="hcSec">✿ &nbsp;${T('Rosario del día','Today’s rosary')}</button><button type="button" class="hcSec">✠ &nbsp;${T('Evangelio del día','Today’s Gospel')}</button></div>`);
   const [a,r,g]=c.querySelectorAll('button');a.onclick=()=>{const d=document.querySelector('#todayCards .featured.daily button');d?d.click():MO.openPrayer('__daily')};r.onclick=()=>MO.openPrayer('__rosary');g.onclick=()=>MO.openGospel();intro.append(c)}
 }
+let musicDock=null,musicHome=null,musicDialog=null,musicSection=null,musicSectionHome=null;
+function desktopMusic(on){
+ const btn=$('musicBtn'),check=$('v8MusicOn');
+ if(!btn||!check)return;
+ if(on){
+  if(!musicDock){
+   musicHome=btn.parentNode;
+   musicDock=mk('<div id="desktopMusic" class="desktopMusic" role="group"></div>');
+   musicDock.setAttribute('aria-label',T('Música de fondo','Background music'));
+   const config=mk('<button type="button" class="desktopMusicConfig" aria-haspopup="dialog">⋯</button>');
+   config.setAttribute('aria-label',T('Ajustes de música','Music settings'));config.title=config.getAttribute('aria-label');
+   musicDialog=mk('<dialog id="desktopMusicDialog"><button class="secondary desktopMusicClose" type="button"></button></dialog>');
+   musicDialog.querySelector('button').textContent=T('Volver','Back');
+   musicDialog.querySelector('button').onclick=()=>musicDialog.close();
+   musicSection=check.closest('section');musicSectionHome=musicSection.parentNode;
+   const marker=document.createComment('music-section');musicSectionHome.insertBefore(marker,musicSection);
+   musicDialog.addEventListener('close',()=>{if(musicSection.parentNode===musicDialog)marker.after(musicSection)});
+   config.onclick=()=>{musicDialog.prepend(musicSection);musicDialog.showModal()};
+   musicDock.append(config);document.body.append(musicDock,musicDialog);
+  }
+  musicDock.prepend(btn);musicDock.hidden=false;
+ }else if(musicDock){
+  if(musicDialog.open)musicDialog.close();
+  musicHome.append(btn);musicDock.hidden=true;
+ }
+}
 function apply(){
  const on=mq.matches&&!iOS&&!inApk;
- root.classList.toggle('desk',on);
+ root.classList.toggle('desk',on);desktopMusic(on);
  if(on){build();if(!icons&&window.moMountLangToggle)try{moMountLangToggle()}catch{}icons=icons||home.querySelector('header .topIcons');if(icons&&icons.parentNode!==nav.querySelector('.snTools')){iconsHome=icons.parentNode;nav.querySelector('.snTools').append(icons);
   // marcador para que i18n no vuelva a crear el selector de idioma en la cabecera escondida
   if(!iconsHome.querySelector('.langToggle'))iconsHome.append(mk('<span class="langToggle moPh" hidden></span>'))}}

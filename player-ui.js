@@ -38,7 +38,15 @@ function setUi(v){ui=v;if(v!=='open'){try{localStorage.setItem('playerUi',v)}cat
  measure()}
 window.MO_playerUi={get:()=>ui,set:setUi};
 // Botones
-bPrev.onclick=()=>prev.click();bNext.onclick=()=>next.click();bPlay.onclick=()=>tg.click();bAgain.onclick=()=>restart.click();
+function frescoStep(d){
+ if(!document.documentElement.classList.contains('desk'))return false;
+ const view=document.querySelector('#raView:not([hidden]),#saView:not([hidden]),#miView:not([hidden])');
+ const arrow=view?.querySelector(d<0?'.raPrev,.sa-prev':'.raNext,.sa-next');
+ if(!arrow)return false;
+ arrow.click();return true;
+}
+bPrev.onclick=()=>{if(!frescoStep(-1))prev.click()};
+bNext.onclick=()=>{if(!frescoStep(1))next.click()};bPlay.onclick=()=>tg.click();bAgain.onclick=()=>restart.click();
 bExp.onclick=()=>setUi(ui==='open'?'compact':'open');info.onclick=()=>setUi(ui==='open'?'compact':'open');
 bHide.onclick=()=>setUi('hidden');pill.onclick=()=>setUi('compact');
 bMode.onclick=()=>{setUi('open');if(chip&&menu&&menu.hidden)setTimeout(()=>chip.click(),0)};
@@ -64,7 +72,18 @@ const mo=new MutationObserver(sync);
 for(const el of [tg,$('status'),$('playerTitle'),$('v8State'),chip,$('petSec')])if(el)mo.observe(el,{childList:true,subtree:true,characterData:true,attributes:true});
 document.addEventListener('mo-player',()=>setTimeout(sync,0));
 // Altura real → espacio inferior del texto
-function measure(){const h=player.hidden?0:(ui==='hidden'?56:Math.ceil(player.getBoundingClientRect().height));document.documentElement.style.setProperty('--puiH',h+'px')}
+function syncFresco(){
+ const active=document.documentElement.classList.contains('desk')&&!!document.querySelector('#raView:not([hidden]),#saView:not([hidden]),#miView:not([hidden])');
+ const show=active&&!player.hidden&&ui!=='hidden';
+ if(document.body.classList.contains('unifiedFresco')!==show)document.body.classList.toggle('unifiedFresco',show);
+ for(const [b,d] of [[bPrev,-1],[bNext,1]]){
+  const label=active?(d<0?T('Pasaje anterior','Previous passage'):T('Pasaje siguiente','Next passage')):(d<0?T('Oración anterior','Previous prayer'):T('Oración siguiente','Next prayer'));
+  b.setAttribute('aria-label',label);b.title=label;
+ }
+}
+function measure(){syncFresco();const h=player.hidden?0:(ui==='hidden'?56:Math.ceil(player.getBoundingClientRect().height));document.documentElement.style.setProperty('--puiH',h+'px')}
 try{new ResizeObserver(measure).observe(player)}catch{}new MutationObserver(measure).observe(player,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(syncFresco).observe(document.body,{attributes:true,attributeFilter:['class']});
+new MutationObserver(syncFresco).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 setUi(ui);sync();
 })();
