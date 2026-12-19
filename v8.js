@@ -111,20 +111,21 @@ MO.openPrayerLog=openLog;
 // ---------- 7. Música de fondo ----------
 const TRACKS={cello:'music/john-michel-ave-maria.mp3',violin:'music/katy-adelson-ave-maria.mp3'};
 const music=(()=>{let cfg=Object.assign({on:false,track:'cello',vol:0.15},J('bgMusic',{}));const save=()=>W('bgMusic',cfg);
- const nat=AN&&typeof Android.musicPlay==='function';let audio=null,cur=0,vol=0,target=0,ramp=0,active=false,need=false;
+ const nat=AN&&typeof Android.musicPlay==='function';let audio=null,cur=0,vol=0,target=0,ramp=0,active=false,need=false,starting=false,attempt=0;
  const list=()=>cfg.track==='violin'?[TRACKS.violin]:cfg.track==='alt'?[TRACKS.cello,TRACKS.violin]:[TRACKS.cello];
  function apply(v){vol=v;if(nat){try{Android.musicVolume(v)}catch{}}else if(audio)audio.volume=Math.max(0,Math.min(1,v))}
  function rampTo(t){target=t;if(ramp)return;ramp=setInterval(()=>{const d=target-vol;if(Math.abs(d)<0.006){apply(target);clearInterval(ramp);ramp=0;return}apply(vol+d*0.25)},60)}
  function wanted(){return (speaking()?cfg.vol/3:cfg.vol)}
- function start(){if(active)return;const l=list();if(nat){try{Android.musicPlay(l.join('|'),0);active=true;vol=0;rampTo(wanted())}catch{}return}
+ function start(){if(active||starting)return;const l=list();if(nat){try{Android.musicPlay(l.join('|'),0);active=true;vol=0;rampTo(wanted())}catch{}return}
   if(!audio){audio=new Audio();audio.preload='auto';audio.addEventListener('ended',()=>{const l=list();if(l.length>1){cur=(cur+1)%l.length;audio.src=l[cur];audio.play().catch(()=>{})}})}
   cur=0;audio.loop=l.length===1;if(!audio.src||!audio.src.endsWith(l[0]))audio.src=l[0];audio.volume=0;vol=0;
-  audio.play().then(()=>{active=true;need=false;rampTo(wanted())}).catch(()=>{need=true})}
- function halt(){active=false;need=false;if(ramp){clearInterval(ramp);ramp=0}if(nat){try{Android.musicStop()}catch{}}else if(audio)audio.pause()}
- function tick(){if(!cfg.on||document.body.classList.contains('santiOn')){if(active)halt();return}if(document.hidden&&!state.playing){if(active)halt();return}if(!active)start();else rampTo(wanted())}
+  const ticket=++attempt;starting=true;
+  audio.play().then(()=>{if(ticket!==attempt)return;starting=false;active=true;need=false;rampTo(wanted())}).catch(()=>{if(ticket!==attempt)return;starting=false;need=true})}
+ function halt(){attempt++;starting=false;active=false;need=false;if(ramp){clearInterval(ramp);ramp=0}if(nat){try{Android.musicStop()}catch{}}else if(audio)audio.pause()}
+ function tick(){if(!cfg.on||document.body.classList.contains('santiOn')){if(active||starting)halt();return}if(document.hidden&&!state.playing){if(active||starting)halt();return}if(!active)start();else rampTo(wanted())}
  document.addEventListener('visibilitychange',tick);addEventListener('pagehide',()=>{if(!state.playing)halt()});
  addEventListener('pointerdown',()=>{if(cfg.on&&!active&&!(document.hidden)&&!document.body.classList.contains('santiOn'))start()},{capture:true});
- return {tick,cfg:()=>cfg,status:()=>({active,vol:Math.round(vol*1000)/1000,paused:audio?audio.paused:null,src:audio?audio.src.split('/').pop():null,native:nat}),set(p){const tr=p.track&&p.track!==cfg.track;Object.assign(cfg,p);save();if(tr&&active){halt()}tick();renderMusic()},toggle(){this.set({on:!cfg.on});toast(cfg.on?T('♫ Música de fondo activada','♫ Background music on'):T('Música de fondo apagada','Background music off'))}}})();
+ return {tick,cfg:()=>cfg,status:()=>({active,vol:Math.round(vol*1000)/1000,paused:audio?audio.paused:null,src:audio?audio.src.split('/').pop():null,native:nat}),set(p){const tr=p.track&&p.track!==cfg.track;Object.assign(cfg,p);save();if(tr&&(active||starting)){halt()}tick();renderMusic()},toggle(){this.set({on:!cfg.on});toast(cfg.on?T('♫ Música de fondo activada','♫ Background music on'):T('Música de fondo apagada','Background music off'))}}})();
 const musicBtn=mk('<button id="musicBtn" type="button" class="musicBtn"></button>');options.append(musicBtn);musicBtn.onclick=()=>music.toggle();
 function renderMusic(){const c=music.cfg();musicBtn.setAttribute('aria-pressed',String(c.on));musicBtn.textContent='♫ '+(c.on?T('Música: sí','Music: on'):T('Música: no','Music: off'));
  const s=$('v8MusicOn');if(s){s.checked=c.on;$('v8MusicTrack').value=c.track;$('v8MusicVol').value=Math.round(c.vol*100);$('v8MusicVolLbl').textContent=Math.round(c.vol*100)+'%'}}
