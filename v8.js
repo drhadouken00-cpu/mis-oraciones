@@ -109,10 +109,10 @@ function openLog(){shown=new Date();shown.setDate(1);renderLog();if($('settingsD
 MO.openPrayerLog=openLog;
 
 // ---------- 7. Música de fondo ----------
-const TRACKS={cello:'music/john-michel-ave-maria.mp3',violin:'music/katy-adelson-ave-maria.mp3'};
+const TRACKS={cello:'music/john-michel-ave-maria.mp3',violin:'music/katy-adelson-ave-maria.mp3',rorate:'music/rorate-caeli-inritter.mp3',salve:'music/salve-regina-passy.mp3'};
 const music=(()=>{let cfg=Object.assign({on:false,track:'cello',vol:0.15},J('bgMusic',{}));const save=()=>W('bgMusic',cfg);
  const nat=AN&&typeof Android.musicPlay==='function';let audio=null,cur=0,vol=0,target=0,ramp=0,active=false,need=false;
- const list=()=>cfg.track==='violin'?[TRACKS.violin]:cfg.track==='alt'?[TRACKS.cello,TRACKS.violin]:[TRACKS.cello];
+ const list=()=>cfg.track==='alt'?[TRACKS.cello,TRACKS.violin]:[cfg.track==='violin'||(!AN&&(cfg.track==='rorate'||cfg.track==='salve'))?TRACKS[cfg.track]:TRACKS.cello];
  function apply(v){vol=v;if(nat){try{Android.musicVolume(v)}catch{}}else if(audio)audio.volume=Math.max(0,Math.min(1,v))}
  function rampTo(t){target=t;if(ramp)return;ramp=setInterval(()=>{const d=target-vol;if(Math.abs(d)<0.006){apply(target);clearInterval(ramp);ramp=0;return}apply(vol+d*0.25)},60)}
  function wanted(){return (speaking()?cfg.vol/3:cfg.vol)}
@@ -136,11 +136,21 @@ const credits=AN?
    '<p><b>Ave Maria (Bach/Gounod), cello:</b> John Michel. License CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0). Source: commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-BACH_AVE_MARIA.ogg (transcoded to MP3)</p><p><b>Ave Maria (Schubert), violin:</b> Katy Adelson. License CC BY 3.0 (creativecommons.org/licenses/by/3.0). Source: commons.wikimedia.org/wiki/File:Ave_Maria_-_Schubert_~_Violin.webm (audio extracted)</p>')
  :T('<p><b>Ave María (Bach/Gounod), violonchelo:</b> John Michel. Licencia <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Fuente: <a href="https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-BACH_AVE_MARIA.ogg" target="_blank" rel="noopener">Wikimedia Commons</a> (transcodificado a MP3)</p><p><b>Ave María (Schubert), violín:</b> Katy Adelson. Licencia <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. Fuente: <a href="https://commons.wikimedia.org/wiki/File:Ave_Maria_-_Schubert_~_Violin.webm" target="_blank" rel="noopener">Wikimedia Commons</a> (audio extraído)</p>',
    '<p><b>Ave Maria (Bach/Gounod), cello:</b> John Michel. License <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Source: <a href="https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-BACH_AVE_MARIA.ogg" target="_blank" rel="noopener">Wikimedia Commons</a> (transcoded to MP3)</p><p><b>Ave Maria (Schubert), violin:</b> Katy Adelson. License <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. Source: <a href="https://commons.wikimedia.org/wiki/File:Ave_Maria_-_Schubert_~_Violin.webm" target="_blank" rel="noopener">Wikimedia Commons</a> (audio extracted)</p>');
+const chantCredits=AN?'':[
+ ['Rorate Caeli','Inritter','4.0','Rorate_Caeli_~_Gregorian_Chant.ogg'],
+ ['Salve Regina','Les Petits Chanteurs de Passy','3.0','Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg']
+].map(([title,author,version,source])=>{
+ const license='https://creativecommons.org/licenses/by-sa/'+version+'/';
+ const url='https://commons.wikimedia.org/wiki/File:'+source;
+ const linked=(text,href)=>AN?text+' ('+href+')':'<a href="'+href+'" target="_blank" rel="noopener">'+text+'</a>';
+ return '<p><b>'+title+':</b> '+author+'. '+T('Licencia','License')+' '+linked('CC BY-SA '+version,license)+
+   '. '+T('Fuente','Source')+': '+linked('Wikimedia Commons',url)+' ('+T('convertido a MP3, sin edición','converted to MP3, no edits')+')</p>';
+}).join('');
 const box=mk(`<div id="v8Settings" data-noi18n="1">
 <section class="v8sec" id="v8SpeedSec"><h3>🗣 ${T('Velocidad de la voz','Voice speed')}</h3></section>
 <section class="v8sec"><h3>♫ ${T('Música de fondo','Background music')}</h3>
  <label class="switch"><input type="checkbox" id="v8MusicOn"> ${T('Música tranquila de fondo','Calm background music')}</label>
- <label class="setting">${T('Pieza','Piece')}<select id="v8MusicTrack"><option value="cello">${T('Ave María · violonchelo','Ave Maria · cello')}</option><option value="violin">${T('Ave María · violín','Ave Maria · violin')}</option><option value="alt">${T('Alternar las dos','Alternate both')}</option></select></label>
+ <label class="setting">${T('Pieza','Piece')}<select id="v8MusicTrack"><option value="cello">${T('Ave María · violonchelo','Ave Maria · cello')}</option><option value="violin">${T('Ave María · violín','Ave Maria · violin')}</option><option value="alt">${T('Alternar las dos','Alternate both')}</option>${AN?'':'<option value="rorate">Rorate Caeli</option><option value="salve">Salve Regina</option>'}</select></label>
  <label class="v8Rate"><span>${T('Volumen','Volume')} <b id="v8MusicVolLbl"></b></span><input type="range" id="v8MusicVol" min="5" max="40" step="1"></label>
  <p class="hint">${T('Suena bajita y se baja más mientras habla la voz. Se para al salir de la app si no estás escuchando una oración.','It plays softly and lowers further while the voice speaks. It stops when you leave the app unless a prayer is playing.')}</p></section>
 <section class="v8sec"><h3>🙏 ${T('Mis intenciones','My intentions')}</h3>
@@ -153,7 +163,7 @@ const box=mk(`<div id="v8Settings" data-noi18n="1">
 <section class="v8sec"><h3>⇅ ${T('Copia de seguridad','Backup')}</h3>
  <p class="hint">${T('Guarda en un archivo todo lo tuyo: oraciones escritas, favoritas, listas, intenciones, registro, alarmas y ajustes.','Save everything of yours to a file: written prayers, favourites, lists, intentions, log, alarms and settings.')}</p>
  <div class="v8Row"><button type="button" id="v8Export">⇩ ${T('Exportar copia','Export backup')}</button><button type="button" id="v8Import" class="secondary">⇧ ${T('Importar copia','Import backup')}</button></div></section>
-<section class="v8sec v8credits"><h3>${T('Créditos','Credits')}</h3>${credits}</section></div>`);
+<section class="v8sec v8credits"><h3>${T('Créditos','Credits')}</h3>${credits}${chantCredits}</section></div>`);
 sd.insertBefore(box,$('closeSettings'));
 rateWidgets.push(rateUI(w=>$('v8SpeedSec').append(w)));
 const ob=$('openBackupSettings');if(ob)ob.hidden=true;
