@@ -88,3 +88,16 @@ html.desk #drawer:not(.open){box-shadow:none;visibility:hidden}
 html.desk.moDl #home>.getApk{display:block}
 html.desk #home>.getApk .gaFoot{display:flex;align-items:center;justify-content:space-between;gap:18px}
 html.desk #home>.getApk .gaQr{display:flex;flex-direction:column;align-items:center;gap:4px;width:112px;flex:0 0 112px;grid-row:auto;font-size:11.5px}
+
+/* Servicio técnico: el escritorio conserva su composición amplia, pero usa el mismo menú lateral. */
+html.desk .snLinks{display:none}
+html.desk .snBrand{margin-right:auto}
+html.desk .snMore span{display:inline}
+html.desk .snIn{gap:16px}
+html.desk .snMore{align-self:center;white-space:nowrap}
+.desktopMusic{position:fixed;right:14px;bottom:12px;z-index:4;display:flex;align-items:center;gap:4px;padding:4px;max-width:180px;border:1px solid var(--line);border-radius:24px;background:var(--paper,var(--bg));box-shadow:0 4px 14px #0002}
+.desktopMusic #musicBtn,.desktopMusic .desktopMusicConfig{min-height:36px;margin:0;padding:6px 9px;font-size:12px;white-space:nowrap}
+.desktopMusic .desktopMusicConfig{font-size:19px;min-width:34px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+#desktopMusicDialog{max-width:min(440px,calc(100vw - 32px))}
+#desktopMusicDialog .desktopMusicClose{width:100%;margin-top:12px}
+html.desk body:has(#player.puiHidden:not([hidden])) .desktopMusic{bottom:62px}
