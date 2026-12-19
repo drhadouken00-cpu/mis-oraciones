@@ -40,3 +40,12 @@ html[data-theme=dark] .puiBar button:active{background:#ffffff14}
 html[data-theme=dark] #player .puiBar button,html[data-theme=dark] #player .puiPill{background:transparent;color:var(--ink);border:0}
 html[data-theme=dark] #player .puiBar .puiPlay{background:#a9884f;color:#1b1713}
 html[data-theme=dark] #player .puiBar .puiMode,html[data-theme=dark] #player .puiBar .puiExp,html[data-theme=dark] #player .puiBar .puiHide{color:#b9ad97}
+
+/* En escritorio, los botones del reproductor avanzan las cuentas/pasajes de la vista inmersiva.
+   Si se oculta el reproductor, reaparecen los botones manuales para no bloquear el rezo. */
+html.desk body.unifiedFresco #raView .raPrev,
+html.desk body.unifiedFresco #raView .raNext,
+html.desk body.unifiedFresco #saView .sa-prev,
+html.desk body.unifiedFresco #saView .sa-next,
+html.desk body.unifiedFresco #miView .sa-prev,
+html.desk body.unifiedFresco #miView .sa-next{display:none}
