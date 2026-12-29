@@ -108,3 +108,14 @@ body.advientoOn #player{display:none!important}
 html .advBtn,html.libro .advBtn,html.libro .centerBrand .advBtn,html.desk #advBtnDesk,html.libro #advBtnDesk{box-shadow:none!important;background:transparent!important;border:0!important;padding:0!important;min-height:0!important;border-radius:50%;color:inherit}
 html .advOv .advX,html.libro .advOv .advX{box-shadow:none!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(244,234,212,.35)!important;min-height:0!important;padding:0!important;width:44px;height:44px;color:#f4ead4!important}
 html .advOv .advClose,html.libro .advOv .advClose{box-shadow:none!important;background:#e3c677!important;border:0!important;min-height:0!important;color:#2a1f45!important;width:auto}
+
+/* Acceso de Año Nuevo: usa el lenguaje visual de libro, sin reorganizar la portada. */
+.nyCard{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0;margin:12px 0;padding:16px 18px;border:1px solid var(--gold-s,var(--line));border-radius:18px;background:var(--paper,var(--bg));box-shadow:0 6px 18px -14px #80622e66}
+.nyCard[hidden]{display:none!important}
+.nyText{flex:1;min-width:0}
+.nyCard .eyebrow{font-size:10px;display:block;margin-bottom:3px;letter-spacing:.13em}
+.nyCard h2{font-family:var(--serif,Georgia,serif);font-size:clamp(23px,3vw,31px);line-height:1.13;color:var(--ink);margin:0 0 4px;font-weight:600}
+.nyCard p{margin:0;color:var(--muted);font-size:14px;line-height:1.4}
+.nyCard #nyOpen{flex:none;padding:9px 14px;min-height:44px;font-size:13px;white-space:normal;text-align:center}
+.advChrist{width:min(270px,75vw);margin:0 auto 4px}
+@media(max-width:600px){.nyCard{align-items:flex-start;flex-direction:column;gap:9px;padding:13px 15px}.nyCard #nyOpen{width:100%}}
