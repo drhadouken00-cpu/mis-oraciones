@@ -3,7 +3,7 @@
 // Icono animado en la cabecera, junto al título, sin añadir altura. Al tocarlo se abre la corona grande
 // con la lectura y la oración de la semana (ES/EN). En Nochebuena (desde las 18:00) y hasta el Bautismo
 // del Señor, vela de Cristo y fresco de la Natividad de Giotto. Después desaparece sola y vuelve el próximo Adviento.
-// advientoVisto = {y:año de Adviento,n:etapa}: 1–4 Adviento, 5 Navidad, 6 fin de año, 7 Año Nuevo.
+// advientoVisto = {y:año de Adviento,n:etapa}: 1–4 Adviento, 5 Navidad, 6–8 triduo de fin de año, 9 Año Nuevo.
 // No renombra ni borra ninguna clave existente. Las llamas son decorativas (CSS), no van ligadas a la lectura.
 (()=>{
 if(document.getElementById('advOv'))return;
@@ -22,8 +22,8 @@ function baptism(Y){for(let i=7;i<=13;i++){const x=new Date(Y,0,i,12);if(x.getDa
 function info(now){const Y=now.getFullYear();
  const b=baptism(Y),bEnd=new Date(Y,0,b.getDate()+1);
  // El Año Nuevo civil no sustituye al tiempo litúrgico de Navidad.
- if(now>=new Date(Y,11,29))return{mode:'newyear',Y,n:6,year:Y+1};
- if(now<new Date(Y,0,3))return{mode:'newyear',Y:Y-1,n:7,year:Y};
+ if(now>=new Date(Y,11,29)){const day=now.getDate()-28;return{mode:'newyear',Y,n:5+day,year:Y+1,day};}
+ if(now<new Date(Y,0,3))return{mode:'newyear',Y:Y-1,n:9,year:Y,day:4};
  if(now<bEnd)return{mode:'xmas',Y:Y-1,n:5};
  if(now>=new Date(Y,11,24,18,0))return{mode:'xmas',Y,n:5};
  const a1=advStart(Y);if(now>=a1){const w=1+Math.min(3,Math.floor(Math.round((day0(now)-a1)/864e5)/7));return{mode:'advent',Y,n:w}}
@@ -56,23 +56,40 @@ const XM={es:{name:'¡Feliz Navidad!',read:'Díjoles entonces el ángel: No ten�
  en:{name:'Merry Christmas!',read:'And the angel said to them: Fear not; for, behold, I bring you good tidings of great joy, that shall be to all the people: For, this day, is born to you a Saviour, who is Christ the Lord, in the city of David.',ref:'Luke 2:10-11',
   pr:'Lord Jesus, light shining in the night, today you are born for us. We thank you because God is with us. Kindle peace and love in our hearts, and make us a light for others.',
   ante:'Glory to God in the highest; and on earth peace to men of good will.',anteRef:'Luke 2:14'}};
+// Texto devocional original; Te Deum: traducción propia del himno latino antiguo (dominio público), no versión litúrgica oficial.
 const NY={
- es:{kick:'Tiempo de Navidad · Año Nuevo',end:'Despidamos el año con gratitud',start:'¡Feliz Año Nuevo!',open:'Oración de Año Nuevo',
-  introEnd:'Antes de comenzar un nuevo año, demos gracias a Dios por el camino recorrido.',introStart:'Comenzamos el año en manos de Dios, acompañados por María, Madre de Dios.',
-  thanksTitle:'Acción de gracias por el año que termina',
-  thanks:'Señor, gracias por cada día del año que dejamos atrás: por las personas que nos acompañaron, por las alegrías, por la fuerza que nos diste en las dificultades y por las veces que nos levantaste. Perdona nuestras faltas y ayúdanos a perdonar. Recibe lo que queda atrás y sana lo que todavía duele.',
-  blessTitle:'Oración por el año que comienza',
-  bless:'Padre bueno, ponemos en tus manos el año que comienza. Danos fe para caminar contigo, esperanza en los momentos difíciles y caridad para servir a los demás. Bendice a nuestras familias, a quienes están enfermos, solos o necesitan consuelo. Que nuestras decisiones, palabras y obras sean semillas de tu paz.',
-  maryTitle:'María, Madre de Dios',mary:'Santa María, Madre de Dios, acompáñanos en este nuevo año. Enséñanos a decir sí al Señor y a guardar su Palabra en nuestro corazón. Ruega por nosotros. Amén.',
-  note:'Oraciones originales de Mis Oraciones para el cambio de año.'},
- en:{kick:'Christmas season · New Year',end:'Let us close the year with thanks',start:'Happy New Year!',open:'New Year prayer',
-  introEnd:'Before beginning a new year, let us thank God for the road we have travelled.',introStart:'We begin the year in God’s hands, accompanied by Mary, the Mother of God.',
-  thanksTitle:'Thanksgiving for the year that ends',
-  thanks:'Lord, thank you for every day of the year we leave behind: for the people who walked with us, for our joys, for the strength you gave us in hardship and for the times you lifted us up. Forgive our failings and help us to forgive. Receive what lies behind us and heal what still hurts.',
-  blessTitle:'Prayer for the year ahead',
-  bless:'Loving Father, we place the coming year in your hands. Give us faith to walk with you, hope in times of difficulty and charity to serve others. Bless our families and all who are ill, alone or in need of comfort. May our decisions, words and works be seeds of your peace.',
-  maryTitle:'Mary, Mother of God',mary:'Holy Mary, Mother of God, accompany us in this new year. Teach us to say yes to the Lord and to keep his Word in our hearts. Pray for us. Amen.',
-  note:'Original Mis Oraciones prayers for the turn of the year.'}
+ es:{kick:'Triduo de fin de año',newKick:'Tiempo de Navidad · Año Nuevo',open:'Rezar',label:'Triduo de fin de año',newLabel:'Oración de Año Nuevo',
+  days:[
+   {title:'Gracias, Señor',intro:'Día 1 de 3 · Acción de gracias',sections:[
+    {h:'Reconocer tus bendiciones',p:'Señor, hoy hago memoria de este año. Gracias por cada día, por las personas que me han acompañado, por las alegrías y por la fuerza que me diste en los momentos difíciles. Gracias por las oportunidades que reconocí y por aquellas que no supe ver.'},
+    {h:'Oración',p:'Padre bueno, enséñame a mirar mi vida con gratitud. Que no olvide tu presencia cuando todo va bien ni pierda la confianza cuando las cosas se complican. Ayúdame a ser agradecido con quienes me rodean y generoso con quienes necesitan de mí. Amén.'}]},
+   {title:'Perdón, Señor',intro:'Día 2 de 3 · Perdón y reconciliación',sections:[
+    {h:'Poner el corazón en paz',p:'Señor Jesús, reconozco aquello que he hecho mal, las ocasiones en las que no amé como debía y las palabras que pudieron herir. Te pido perdón por mis faltas. Dame humildad para reconocerlas y valor para reparar el daño que esté en mis manos reparar.'},
+    {h:'Oración',p:'Dame un corazón capaz de perdonar, sin olvidar la justicia ni dejar de cuidar a los demás y a mí mismo. Sana mis heridas y ayúdame a buscar la reconciliación cuando sea posible. Que no lleve al nuevo año el peso del rencor. En tus manos dejo lo que no puedo cambiar. Amén.'}]},
+   {title:'Te Deum',intro:'Día 3 de 3 · Alabanza y acción de gracias',sections:[
+    {h:'Al terminar el año',p:'Dios nuestro, al concluir este año te alabamos por tu presencia y por todos tus dones. Recibe nuestra acción de gracias, nuestra esperanza y las preocupaciones que llevamos en el corazón.'},
+    {h:'Te Deum · Himno de alabanza',p:'Te alabamos, Dios; te confesamos como Señor. Toda la tierra te venera, Padre eterno. A ti claman todos los ángeles, los cielos y todas las potestades; los querubines y serafines te aclaman sin cesar: Santo, santo, santo es el Señor, Dios de los ejércitos. Los cielos y la tierra están llenos de la majestad de tu gloria.\n\nTe alaba el glorioso coro de los apóstoles, la admirable compañía de los profetas y el ejército de los mártires vestido de blanco. Por toda la tierra te confiesa la santa Iglesia: Padre de inmensa majestad, a tu verdadero y único Hijo, digno de adoración, y al Espíritu Santo, Consolador.\n\nTú eres el Rey de la gloria, Cristo; tú eres el Hijo eterno del Padre. Para liberar al ser humano no despreciaste el seno de la Virgen. Vencido el aguijón de la muerte, abriste a los creyentes el reino de los cielos. Estás sentado a la derecha de Dios, en la gloria del Padre. Creemos que volverás como juez.\n\nTe suplicamos, pues: socorre a tus siervos, a quienes redimiste con tu sangre preciosa. Haz que sean contados con tus santos en la gloria eterna.\n\nSalva a tu pueblo, Señor, y bendice tu heredad. Guíanos y elévanos para siempre. Día tras día te bendecimos y alabamos tu nombre por los siglos. Dígnate, Señor, guardarnos hoy sin pecado. Ten misericordia de nosotros, Señor, ten misericordia. Venga sobre nosotros tu misericordia, como hemos esperado en ti. En ti, Señor, he puesto mi esperanza: no quede yo defraudado jamás.'}]},
+   {title:'¡Feliz Año Nuevo!',intro:'Santa María, Madre de Dios · Oración por la paz',sections:[
+    {h:'Bendición del año que comienza',p:'Padre bueno, ponemos en tus manos el año que comienza. Danos fe para caminar contigo, esperanza en los momentos difíciles y caridad para servir a los demás. Bendice a nuestras familias, a quienes están enfermos, solos o necesitan consuelo. Que nuestras decisiones, palabras y obras sean semillas de tu paz.'},
+    {h:'María, Madre de Dios',p:'Santa María, Madre de Dios, acompáñanos en este nuevo año. Enséñanos a decir sí al Señor y a guardar su Palabra en nuestro corazón. Ruega por nosotros. Amén.'}]}
+  ],note:'Oraciones originales de Mis Oraciones. El triduo es una devoción propuesta para estos días, no una celebración litúrgica obligatoria.',
+  source:'Te Deum: himno latino tradicional de dominio público; traducción devocional propia, no versión litúrgica oficial.'},
+ en:{kick:'Three days of prayer for the year’s end',newKick:'Christmas season · New Year',open:'Pray',label:'End-of-year triduum',newLabel:'New Year prayer',
+  days:[
+   {title:'Thank you, Lord',intro:'Day 1 of 3 · Thanksgiving',sections:[
+    {h:'Recognising your blessings',p:'Lord, today I remember this past year. Thank you for every day, for the people who walked with me, for joyful moments and for the strength you gave me in hardship. Thank you for the opportunities I recognised and the ones I failed to see.'},
+    {h:'Prayer',p:'Loving Father, teach me to look on my life with gratitude. May I not forget your presence when things go well or lose confidence when they become difficult. Help me to be thankful to those around me and generous to those in need. Amen.'}]},
+   {title:'Forgive me, Lord',intro:'Day 2 of 3 · Forgiveness and reconciliation',sections:[
+    {h:'Making peace in our hearts',p:'Lord Jesus, I acknowledge what I have done wrong, the times I failed to love as I should, and the words that may have hurt others. Forgive my failings. Give me humility to recognise them and courage to make amends where I can.'},
+    {h:'Prayer',p:'Give me a heart able to forgive, without forgetting justice or neglecting to care for others and myself. Heal my wounds and help me seek reconciliation where possible. May I not carry resentment into the new year. In your hands I leave what I cannot change. Amen.'}]},
+   {title:'Te Deum',intro:'Day 3 of 3 · Praise and thanksgiving',sections:[
+    {h:'At the close of the year',p:'Our God, as this year draws to a close we praise you for your presence and all your gifts. Receive our thanksgiving, our hope and the concerns we carry in our hearts.'},
+    {h:'Te Deum · Hymn of praise',p:'We praise you, God; we confess you as Lord. All the earth venerates you, eternal Father. All angels, the heavens and all the powers cry out to you; cherubim and seraphim acclaim you without cease: Holy, holy, holy is the Lord, God of hosts. Heaven and earth are filled with the majesty of your glory.\n\nThe glorious choir of apostles praises you, the admirable company of prophets and the white-robed army of martyrs. Throughout the world the holy Church confesses you: Father of boundless majesty, your true and only Son, worthy of worship, and the Holy Spirit, the Comforter.\n\nYou are the King of glory, Christ; you are the eternal Son of the Father. To set humanity free, you did not disdain the Virgin’s womb. Overcoming the sting of death, you opened the kingdom of heaven to believers. You sit at God’s right hand in the glory of the Father. We believe you will return as judge.\n\nWe therefore beg you: help your servants, whom you redeemed with your precious blood. Grant that they may be numbered with your saints in everlasting glory.\n\nSave your people, Lord, and bless your inheritance. Guide and lift us up for ever. Day by day we bless you and praise your name for all ages. Deign, Lord, to keep us this day free from sin. Have mercy on us, Lord, have mercy. May your mercy rest upon us, as we have hoped in you. In you, Lord, I have placed my hope; let me never be put to shame.'}]},
+   {title:'Happy New Year!',intro:'Mary, Mother of God · Prayer for peace',sections:[
+    {h:'Blessing for the year ahead',p:'Loving Father, we place the coming year in your hands. Give us faith to walk with you, hope in times of difficulty and charity to serve others. Bless our families and all who are ill, alone or in need of comfort. May our decisions, words and works be seeds of your peace.'},
+    {h:'Mary, Mother of God',p:'Holy Mary, Mother of God, accompany us in this new year. Teach us to say yes to the Lord and to keep his Word in our hearts. Pray for us. Amen.'}]}
+  ],note:'Original Mis Oraciones prayers. The triduum is a proposed devotion for these days, not an obligatory liturgical celebration.',
+  source:'Te Deum: traditional Latin hymn in the public domain; original devotional translation, not an official liturgical text.'}
 };
 const T={es:{kick:'Corona de Adviento',xKick:['Nochebuena','Navidad · Natividad del Señor','Tiempo de Navidad'],light:n=>['primera','segunda','tercera','cuarta'][n-1],lit:'Enciende la ',candle:' vela',pray:'Oración',read:'Lectura',
   close:'Cerrar',open:'Corona de Adviento',openX:'Navidad',credFr:'Natividad · Giotto · Capilla de los Scrovegni, Padua, 1304–1306 · Dominio público',
@@ -169,9 +186,9 @@ nyCard.innerHTML='<div class="nyText"><span class="eyebrow" id="nyKick"></span><
 if(home){const anchor=$('todayCards')||home.querySelector('.collection');if(anchor&&anchor.parentNode===home)home.insertBefore(nyCard,anchor);else home.append(nyCard)}
 const nyOpen=nyCard.querySelector('#nyOpen');nyOpen.onclick=openOv;
 function paintNewYear(inf){nyCard.hidden=inf.mode!=='newyear';if(nyCard.hidden)return;
- const n=NY[st.lang];nyCard.querySelector('#nyKick').textContent=n.kick;
- nyCard.querySelector('#nyTitle').textContent=(inf.n===6?n.end:n.start)+' · '+(inf.n===6?inf.Y:inf.year);
- nyCard.querySelector('#nyIntro').textContent=inf.n===6?n.introEnd:n.introStart;
+ const n=NY[st.lang],d=n.days[inf.day-1];nyCard.querySelector('#nyKick').textContent=inf.day===4?n.newKick:n.kick;
+ nyCard.querySelector('#nyTitle').textContent=d.title+(inf.day===4?' · '+inf.year:'');
+ nyCard.querySelector('#nyIntro').textContent=d.intro;
  nyOpen.textContent=n.open+' ›';
 }
 
@@ -180,17 +197,16 @@ let tm=null,lastFocus=null;
 const seenNow=inf=>st.seen.y===inf.Y&&st.seen.n>=inf.n;
 function paintIcon(b,inf){if(!b)return;b.hidden=inf.mode==='none';if(inf.mode==='none')return;
  const ic=b.querySelector('.advIc');if(ic)ic.innerHTML=iconSVG(inf);
- const lab=inf.mode==='newyear'?NY[st.lang].open:inf.mode==='xmas'?L().openX:L().open;b.setAttribute('aria-label',lab);b.title=lab;
+ const lab=inf.mode==='newyear'?(inf.day===4?NY[st.lang].newLabel:NY[st.lang].label):inf.mode==='xmas'?L().openX:L().open;b.setAttribute('aria-label',lab);b.title=lab;
  const d=b.querySelector('.advDot');if(d)d.hidden=seenNow(inf)}
 function ensureDesk(){if(btnDesk||!document.querySelector('.snBrand'))return;const sn=document.querySelector('.snBrand');btnDesk=mkBtn();btnDesk.id='advBtnDesk';sn.after(btnDesk)}
 function icon(){ensureDesk();const inf=info(now());paintIcon(btn,inf);paintIcon(btnDesk,inf);paintNewYear(inf)}
 function overlay(){const inf=info(now());if(inf.mode==='none')return;const xm=inf.mode==='xmas',ny=inf.mode==='newyear',l=L(),i=ix();
  const newN=seenNow(inf)?0:inf.n;
   let head,body,note=l.src;
-  if(ny){const N=NY[st.lang];note=N.note;
-   head=`<p class="advKick">${N.kick}</p><h2 class="advFeliz" id="advT">${inf.n===6?N.end:N.start}</h2><p class="advSub">${inf.n===6?inf.Y+" → "+inf.year:inf.year}</p>`;
-   body=`${wreathSVG(inf,newN)}<p class="advSub">${inf.n===6?N.introEnd:N.introStart}</p>
-   <div class="advCard"><h3>${N.thanksTitle}</h3><p class="advPr">${N.thanks}</p><h3>${N.blessTitle}</h3><p class="advPr">${N.bless}</p><h3>${N.maryTitle}</h3><p class="advPr">${N.mary}</p></div>`}
+  if(ny){const N=NY[st.lang],D=N.days[inf.day-1];note=N.note+(inf.day===3?' '+N.source:'');
+   head=`<p class="advKick">${inf.day===4?N.newKick:N.kick}</p><h2 class="advFeliz" id="advT">${D.title}</h2><p class="advSub">${D.intro}${inf.day===4?' · '+inf.year:''}</p>`;
+   body=`${wreathSVG(inf,newN)}<div class="advCard">${D.sections.map(x=>'<h3>'+esc(x.h)+'</h3>'+x.p.split(/\n\n/).map(y=>'<p class="advPr">'+esc(y)+'</p>').join('')).join('')}</div>`}
   else if(xm){const nd=now(),m=nd.getMonth(),d=nd.getDate(),kk=(m===11&&d===24)?0:(m===11&&d===25)?1:2,X=XM[st.lang];
   head=`<p class="advKick">${l.xKick[kk]}</p><h2 class="advFeliz" id="advT">${X.name}</h2>`;
   const cred=unlink(`<a class="advCred" href="${FR_URL}" target="_blank" rel="noopener">${l.credFr}</a>`);
